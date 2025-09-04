@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Caramel for names, Montserrat for other text, plus Inter for a thinner timer style -->
+  <link href="https://fonts.googleapis.com/css2?family=Caramel&family=Montserrat:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main-wrapper">
+    <!-- Верхний блок с фото и надписями -->
+    <div class="wedding-card">
+      <img src="1.png" alt="Ivan & Anna" class="wedding-card__photo">
+      <div class="wedding-card__overlay">
+        <div class="wedding-card__save">SAVE THE DATE</div>
+        <div class="wedding-card__date">18.10.2025</div>
+        <div class="wedding-card__names">Ivan &amp; Anna</div>
+      </div>
+    </div>
+    <!-- Второй блок-приглашение + таймер -->
+    <div class="invitation-content">
+      <div class="invitation-title">Invitation</div>
+      <div class="invitation-subtitle">ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ!</div>
+      <div class="invitation-text">
+        Приглашаем вас разделить радость особенного<br>
+        для нас события<br>
+        и стать частью начала нашей семейной истории!
+      </div>
+      <div class="invitation-divider"></div>
+      <div class="timer-label">Увидимся с вами через:</div>
+      <div id="countdown" class="countdown-timer"></div>
+    </div>
+    <script>
+      // Таймер до 18.10.2025
+      function updateCountdown() {
+        const targetDate = new Date("2025-10-18T00:00:00");
+        const now = new Date();
+        let diff = targetDate - now;
+
+        if (diff < 0) {
+          document.getElementById('countdown').innerHTML = "Событие уже наступило!";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * (1000 * 60 * 60);
+        const minutes = Math.floor(diff / (1000 * 60));
+        diff -= minutes * (1000 * 60);
+        const seconds = Math.floor(diff / (1000));
+
+        document.getElementById('countdown').innerHTML =
+          `<div class="timer-block"><span>${days}</span>дней</div>
+           <div class="timer-block"><span>${hours}</span>часов</div>
+           <div class="timer-block"><span>${minutes}</span>минут</div>
+           <div class="timer-block"><span>${seconds}</span>секунд</div>`;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </div>
+</body>
+</html>
